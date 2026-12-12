@@ -1,0 +1,187 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Хроника решений · О навыке</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162339;background:#f7f9fc;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header{max-width:1190px;margin:auto;padding:0 34px}header,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;padding-block:23px;border-bottom:1px solid #dce3eb}header b{font-size:20px;letter-spacing:-.5px}header b:before{content:"≡";display:inline-grid;place-items:center;width:34px;height:34px;background:#2844bc;color:white;border-radius:10px;margin-right:10px}a{color:#2543b8;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav{font-size:14px}nav a{color:#46546b}.hero{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:62px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.4vw,64px);line-height:1.06;letter-spacing:-.045em;margin:20px 0}h2{font-size:32px;letter-spacing:-1px;line-height:1.18;margin:0 0 18px}h3{font-size:20px;letter-spacing:-.45px}p,li{color:#45556f}p{margin:10px 0 18px}.intro{font-size:19px;max-width:510px}.cap{font-size:12px;letter-spacing:1.45px;font-weight:700;text-transform:uppercase;color:#3655bc}.button{background:#2946be;color:#fff;padding:13px 19px;border-radius:11px;display:inline-block}.row{margin:24px 0 12px}.box,article,details{background:white;border:1px solid #dde4ef;border-radius:20px;padding:25px}.box{box-shadow:0 18px 54px #26397210}.tabs{background:#eef1f6;border-radius:10px;display:flex;padding:4px;margin:18px 0}.tabs button{font:600 14px system-ui;cursor:pointer;flex:1;padding:10px 6px;border:0;background:none;color:#495671;border-radius:8px}.tabs [aria-pressed=true]{color:#223ba6;background:white;box-shadow:0 1px 5px #1726501c}.state{padding:16px;background:#edf8f3;color:#136341;border-radius:12px}.state strong{display:block;font-size:21px;line-height:1.3;margin-top:4px}.event{padding:11px 0;display:grid;grid-template-columns:66px 1fr;gap:12px;border-bottom:1px solid #edf0f5;font-size:15px}.event b{color:#536480;font-weight:500}.amber{color:#97520e}.new{color:#2645a9}[hidden]{display:none!important}small{color:#58677f;font-size:14px}section{padding:44px 0;border-top:1px solid #dce3eb}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid article{display:flex;flex-direction:column}.grid article a{margin-top:auto}strong.num{font-size:36px;letter-spacing:-1px;color:#2946be}.note{border-left:3px solid #637cdb;padding:8px 18px;max-width:840px}details{margin:12px 0;padding:18px 22px;border-radius:13px}summary{cursor:pointer;font-weight:650}li{margin:8px 0}code{overflow-wrap:anywhere}footer{font-size:14px;color:#57657a;padding:22px 0 45px}a:focus-visible,button:focus-visible{outline:3px solid #4689e6} @media(max-width:850px){.hero,.grid{grid-template-columns:1fr}.hero{padding:32px 0}main,header{padding-inline:18px}.box,article{padding:18px}nav{gap:14px}.intro{font-size:17px}h2{font-size:27px}.row{gap:13px}}
+
+#how{scroll-margin-top:12px}.flow{margin:24px 0 0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:0 56px;background:#edf2fa;border:1px solid #dce4f1;border-radius:22px;padding:26px 30px;align-items:center}
+.flow .node{border-radius:15px;background:white;padding:17px 20px;display:flex;gap:15px;align-items:flex-start;border:1px solid #d9e2ef;position:relative;grid-column:1}
+.flow .badge{display:grid;place-items:center;flex:none;width:34px;height:34px;font-weight:700;border-radius:10px;background:#e8edff;color:#2845b6;font-variant-numeric:tabular-nums}
+.flow h3{font-size:18px;line-height:1.32}.flow p{font-size:15px;line-height:1.48;margin:5px 0 0}
+.flow .down{grid-column:1;display:flex;align-items:center;justify-content:center;position:relative;height:34px;color:#526ba8}
+.flow .down svg{width:20px;height:32px;display:block}.flow .down b{position:absolute;left:calc(50% + 16px);font-size:14px;color:#146b52}
+.flow .sample{grid-column:2;grid-row:1/6;padding:18px 4px;align-self:center}
+.flow .sample h3{margin:8px 0 14px;font-size:21px}.flow .sample p{padding:9px 0;border-top:1px solid #d3deec;margin:0}.flow .sample strong{display:block;color:#243d76}
+.flow .check{background:#f8faff;border:2px solid #9cafe9}
+.flow .retry{grid-column:2;grid-row:7;border:1px solid #efd6ad;background:#fff8ed;border-radius:14px;padding:16px;position:relative;color:#87470d}
+.flow .retry svg{width:56px;height:20px;position:absolute;right:100%;top:calc(50% - 10px);color:#aa6b23}
+.flow .retry p{color:#70491c}.flow .done{background:#ecfaf3;border-color:#accfbe;grid-column:1/-1}.flow .done .badge{background:#167255;color:white}.flow .done h3{color:#115a43}
+.flow .done a{display:inline-block;margin-top:8px;font-size:15px}.flow .node,.flow .retry,.flow .sample{min-width:0}
+@media(max-width:850px){.flow{display:flex;flex-direction:column;align-items:stretch;padding:14px;gap:0}.flow .node{padding:14px;gap:10px}.flow .badge{width:28px;height:28px;font-size:14px}.flow .retry{margin:10px 0 0 24px;border-left:3px solid #cc8843}.flow .retry svg{display:none}.flow .sample{order:1;align-self:stretch;padding:22px 6px 0}.flow h3{font-size:17px}.flow .down{flex:none}.flow .down b{left:calc(50% + 14px)}}
+@media print{.flow{break-inside:avoid;padding:12px}.flow .node{padding:10px}.flow .down{height:24px}}
+#modes{padding:28px 0 34px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.choices a{display:block;border:1px solid #c7d4eb;background:white;padding:20px 22px;border-radius:15px}.choices a:hover{border-color:#2845b6;background:#f2f6ff;text-decoration:none}.choices span{color:#2645ba;font-size:14px}.choices h3{color:#162339}.choices p{font-weight:400;margin:8px 0 14px}.hero{padding-block:35px}@media(max-width:750px){.choices{grid-template-columns:1fr}}#estimate{font-variant-numeric:tabular-nums}#estimate .assumption{background:#f4f6fa;border-radius:10px;padding:14px 17px;font-size:15px}#estimate .calcOptions{display:grid;grid-template-columns:1.3fr 1.3fr .6fr;gap:14px}#estimate label{font-size:14px;font-weight:600}#estimate select,#estimate input{font:inherit;color:#172842;background:white;border:1px solid #cbd6e4;border-radius:8px;padding:8px;width:100%;min-width:0;margin-top:5px}#estimate .benefit{display:grid;gap:5px;background:#eef3ff;color:#203b91;border-radius:14px;padding:18px;margin:18px 0 24px}#estimate .benefit strong{font-size:21px;line-height:1.3}#estimate .mini{font-size:14px}#estimate table{width:100%;border-collapse:collapse;table-layout:fixed}#estimate td,#estimate th{text-align:center;padding:8px;border-bottom:1px solid #e3e8ef}#estimate th:first-child{text-align:left;width:40%}#estimate tbody th{font-weight:500}#estimate table input{max-width:96px;text-align:center;margin:0}#estimate tfoot{background:#edf3fc;font-weight:700}#resetEstimate{border:1px solid #c9d5e8;border-radius:9px;background:white;padding:10px;color:#2543b8;font:inherit;cursor:pointer}#estimate details{background:#fafbfe}@media(max-width:800px){#estimate .calcOptions{grid-template-columns:1fr}#estimate{padding:12px}#estimate th,#estimate td{font-size:13px;padding:6px 2px;overflow-wrap:anywhere}#estimate th:first-child{width:36%}#estimate table input{padding:7px 1px;appearance:textfield}#estimate table input::-webkit-inner-spin-button{appearance:none}#estimate .benefit strong{font-size:18px}}
+
+#estimate{scroll-margin-top:10px}#estimate .benefit{background:#103d38;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:20px 38px;align-items:center;padding:clamp(20px,3vw,38px);border-radius:20px}
+#estimate .benefit[data-loss=true]{background:#593c20}
+#estimate .benefit .caption{display:block;font-weight:600;color:#ddf5ed;font-size:16px}
+#saving{font-size:clamp(46px,5.4vw,78px)!important;line-height:1.1!important;letter-spacing:-.045em;display:block;margin:9px 0;overflow-wrap:anywhere}
+#rate{font-size:clamp(22px,2.5vw,34px);line-height:1.2;font-weight:650;color:#a6f0cb}
+#estimate .benefit[data-loss=true] #rate{color:#ffdfab}
+#estimate .bars{display:grid;gap:13px}.bars div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.bars i{display:block;background:#ffffff26;height:9px;border-radius:6px;overflow:hidden;grid-column:1/-1;width:100%}.bars b{display:block;height:100%;background:#c6d5e8;border-radius:6px}.bars div:last-child b{background:#99efc1}
+#comparison{grid-column:1/-1;border-top:1px solid #ffffff38;padding-top:14px;font-size:15px}
+.jumpTime{display:block;margin-top:18px;color:#10594a;font-size:15px}.jumpTime strong{font-size:22px;display:block;line-height:1.3}
+#estimate .calcOptions label{min-width:0}#estimate .calcOptions{grid-template-columns:1.4fr 1.2fr .65fr}
+@media(max-width:800px){#estimate .benefit,#estimate .calcOptions{grid-template-columns:1fr}#estimate .benefit{padding:20px}#estimate .bars{font-size:14px}}
+</style>
+<header><b>Хроника решений</b><nav><a href="#how">Как работает</a><a href="#modes">Режимы отчёта</a><a href="#cases">Примеры</a><a href="#estimate">Экономия времени</a><a href="#start">Как запустить</a><a href="#quality">Проверка</a><a href="meeting-chronicle-3.3.0.zip" download>Скачать навык ↓</a></nav></header>
+<main><div class="hero"><div><div class="cap">Навык для ИИ-агента　 /　3.3.0</div>
+<h1>Что решили<br>и как к этому<br>пришли?</h1>
+<p class="intro">Приложите протоколы и задайте вопрос. Получите последнее согласованное решение, историю изменений и ссылки на точные формулировки.</p>
+<div class="row"><a class="button" href="demo/pilot4.html">Открыть отчёт →</a><a href="#start">Проверить на своих данных</a></div>
+<small>Для руководителя проекта и тех, кто подключился к работе позже.</small><a class="jumpTime" href="#estimate"><strong id="jumpValue">Экономия 21,8 мин на заключение →</strong><span id="jumpCase">Оплата линии фасовки · расчётная оценка</span></a></div>
+<div class="box"><div class="cap">Демо　 /　Пилот «Единое окно»</div><h3 style="margin-top:9px">Какие регионы согласовали?</h3>
+<div class="tabs"><button id="a" aria-pressed="true">3 протокола</button><button id="b" aria-pressed="false">+ Встреча 15 октября</button></div>
+<div class="state">Согласовано 17 сентября<strong>Татарстан и Нижегородская область</strong></div>
+<div class="event"><b>03 сен</b><span>Согласовали Татарстан</span></div>
+<div class="event"><b>17 сен</b><span>Добавили Нижегородскую область</span></div>
+<div class="event amber"><b>01 окт</b><span>Указан только Татарстан. Решение об исключении Нижегородской области не зафиксировано.</span></div>
+<div id="extra" hidden class="event new"><b>15 окт</b><span>Предложили добавить Свердловскую область. Поручили оценить её готовность.</span></div>
+<p id="hint" aria-live="polite">Добавьте четвёртую встречу и проверьте, изменится ли состав пилота.</p>
+<a id="go" href="demo/pilot3.html">Проверить по трём протоколам →</a>
+</div></div>
+<section id="how" aria-labelledby="how-title"><h2 id="how-title">Как работает навык</h2>
+<p>Навык сопоставляет записи разных встреч и показывает, как менялось решение. Каждый вывод можно проверить по первоисточнику.</p>
+<div class="flow" role="group" aria-label="Пять шагов от протоколов до отчёта">
+<div class="node"><span class="badge">1</span><div><h3>Вы добавляете материалы встреч</h3><p>Приложите протоколы или стенограммы и задайте вопрос своими словами. Если вы не задали вопрос, навык разберёт все темы встреч.</p></div></div>
+<div class="down" aria-hidden="true"><svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V28M4 22L10 28L16 22"/></svg></div>
+<div class="node"><span class="badge">2</span><div><h3>Навык выстраивает встречи по датам</h3><p>Для каждой встречи навык определяет дату, находит имена участников и сохраняет ссылки на фрагменты документов.</p></div></div>
+<div class="down" aria-hidden="true"><svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V28M4 22L10 28L16 22"/></svg></div>
+<div class="node"><span class="badge">3</span><div><h3>Навык восстанавливает историю решения</h3><p>Навык собирает записи по одному вопросу, отделяет предложения от принятых решений и отмечает расхождения.</p></div></div>
+<div class="down" aria-hidden="true"><svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V28M4 22L10 28L16 22"/></svg></div>
+<div class="node check"><span class="badge">4</span><div><h3>Навык проверяет выводы</h3><p>Навык повторно просматривает материалы, сверяет имена участников и ссылки на цитаты. Затем проверяет, соответствует ли краткий ответ последнему согласованному решению.</p></div></div>
+<div class="retry"><svg aria-hidden="true" viewBox="0 0 56 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 10H52M45 4L52 10L45 16"/></svg><h3>Если в разборе есть ошибка</h3><p>Навык возвращается к шагу 3, сверяет вывод с исходным документом, исправляет ошибку и повторяет проверку.</p></div>
+<div class="down" aria-hidden="true"><svg viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V28M4 22L10 28L16 22"/></svg></div>
+<div class="node done"><span class="badge">5</span><div><h3>Вы получаете отчёт с цитатами</h3><p>В отчёте видно, какое решение приняли, когда и кто участвовал во встрече. Если записи в документах расходятся, навык показывает обе формулировки рядом.</p><a href="demo/pilot4.html">Посмотреть результат на примере пилота →</a></div></div>
+<aside class="sample"><div class="cap">Пример из четырёх встреч</div><h3>Какие регионы входят в пилот?</h3>
+<p><strong>3 и 17 сентября · Согласовали</strong>Сначала Татарстан, затем добавили Нижегородскую область.</p>
+<p><strong>1 октября · Записи расходятся</strong>В таблице указан только Татарстан. Решения исключить второй регион нет в материалах.</p>
+<p><strong>15 октября · Предложили</strong>Участники предложили добавить Свердловскую область и поручили оценить её готовность. Согласованный состав остался прежним.</p></aside>
+</div></section>
+<section id="modes"><h2>Выберите режим просмотра</h2>
+<p>В одном отчёте можно проверить конкретное решение или посмотреть, что ещё обсуждали на встречах. Попробуйте оба режима на примере пилота «Единое окно».</p>
+<div class="choices"><a href="demo/pilot4.html"><h3>Ответ на вопрос</h3><p>Скопируйте готовый ответ о составе пилота. Чтобы проверить его, нажмите на номер источника в тексте или раскройте все цитаты.</p><span>Открыть ответ для переписки →</span></a>
+<a href="demo/pilot4.html#all"><h3>Все вопросы встреч (5)</h3><p>Выберите одну из пяти тем, например сроки запуска или бюджет, и проследите историю обсуждения.</p><span>Открыть список вопросов →</span></a></div>
+<small>Число в скобках показывает, сколько тем найдено. Без конкретного запроса сразу видны все темы. Если тема одна, навык открывает её сразу.</small></section>
+<section id="cases"><h2>Одна задача в разных проектах</h2>
+<p>Новый участник готовит доклад. В одном протоколе согласовали два региона, в следующем упомянули один, а в последнем предложили третий. Какой список взять в работу? Откройте отчёт и нажмите на цитату, чтобы проверить вывод.</p>
+<div class="grid">
+<article><div class="cap">01　 /　Условия</div><h3>Оплата линии фасовки</h3><p>В проекте договора аванс вырос с 30 до 50 %. Участники говорят, что всё осталось как договаривались.</p><a href="demo/payment.html">Сравнить условия →</a></article>
+<article><div class="cap">02　 /　Состав</div><h3>География пилота</h3><p>Сравните две записи и проверьте, где обсуждали состав, а где фактический запуск.</p><a href="demo/pilot4.html">Сверить формулировки →</a></article>
+<article><div class="cap">03　 /　Сроки</div><h3>Переезд офиса</h3><p>На созвоне прозвучала старая дата. Узнайте, на какой встрече исправили ошибку.</p><a href="demo/office.html">Открыть историю →</a></article>
+</div></section>
+<section id="estimate"><h2>Сколько времени экономит навык?</h2><p>Сравните время от получения документов до готового заключения с проверенными цитатами.</p><div class="calcOptions">
+<label>Пример<select id="example"><option value="payment">Оплата линии фасовки · 3 стенограммы</option><option value="pilot">География пилота · 4 протокола</option></select></label>
+<label>Ручная работа<select id="reading"><option value="search">Поиск по тексту и анализ</option><option value="all">Чтение всех документов и анализ</option></select></label>
+<label>Слов в минуту<input type="number" min="1" step="1" id="speed" value="180"></label>
+</div>
+<div class="benefit" id="timeBenefit" aria-live="polite">
+<div><span class="caption" id="timeCaption">Расчётная экономия на одном заключении</span><strong id="saving">21,8 мин</strong><span id="rate">на 68,6 % меньше времени</span></div>
+<div class="bars"><div><span>Вручную</span><strong id="duration0"></strong><i aria-hidden="true"><b id="bar0"></b></i></div><div><span>ИИ без навыка</span><strong id="duration1"></strong><i aria-hidden="true"><b id="bar1"></b></i></div><div><span>С навыком</span><strong id="duration2"></strong><i aria-hidden="true"><b id="bar2"></b></i></div></div>
+<span id="comparison"></span></div><p class="mini"><strong>Прогноз без замеров на сотрудниках.</strong> Объём текста подсчитан по документам. Скорость чтения и время этапов можно изменить.</p><details><summary>Посмотреть расчёт по этапам и изменить время</summary><p id="caseFacts"></p><h3>Из чего складывается время, мин</h3>
+<p class="mini">Время чтения исходных документов рассчитывается по объёму текста. Остальные значения можно менять. Полминуты обозначены как 0,5.</p>
+<table><thead><tr><th scope="col">Этап</th><th id="baseline" scope="col">Поиск вручную</th><th scope="col">ИИ без навыка</th><th scope="col">С навыком</th></tr></thead>
+<tbody id="timeRows"></tbody><tfoot><tr><th scope="row">Итого, мин</th><td id="total0"></td><td id="total1"></td><td id="total2"></td></tr></tfoot></table>
+<div class="row"><button type="button" id="resetEstimate">Вернуть исходные значения</button><a href="verification/study.html">Проверить с таймером →</a></div>
+</details><details><summary>Сколько времени может сэкономить команда за год?</summary>
+<p>Для примера возьмём 100 сотрудников, по два заключения в неделю и 46 рабочих недель. Укажите, сколько раз сотрудники действительно готовят такие заключения. Если один отчёт читают несколько коллег, учитывайте его подготовку один раз.</p>
+<div class="calcOptions"><label>Сотрудников<input id="staff" type="number" min="1" value="100"></label><label>Заключений на человека в неделю<input id="weekly" type="number" min="0" step="any" value="2"></label><label>Рабочих недель<input id="weeks" type="number" min="1" max="53" value="46"></label></div>
+<p id="annual" class="assumption" aria-live="polite"></p>
+<p class="mini">Прогноз учитывает полное время до готового ответа, включая ожидание ИИ. Если в это время сотрудник выполняет другие задачи, фактическая экономия рабочего времени будет меньше. Затраты на внедрение и обучение в расчёт не входят.</p></details><details><summary>Как рассчитано время и что входит в каждый этап?</summary>
+<p id="methodText"></p>
+<ol><li><b>Подготовка.</b> Открыть файлы и найти нужные фрагменты либо приложить те же файлы к чату и задать вопрос. Навык уже установлен.</li>
+<li><b>Ожидание.</b> Дождаться ответа ИИ или сборки отчёта. Это время входит в общую длительность работы.</li>
+<li><b>Чтение.</b> Прочитать отобранный текст, ответ ИИ или основные выводы отчёта. Чтение ответа ИИ и отчёта оценено отдельно.</li>
+<li><b>Анализ.</b> Сопоставить решения по датам, отличить предложения от договорённостей и понять, чем объясняются расхождения.</li>
+<li><b>Проверка.</b> Сверить формулировки, даты и имена с первоисточниками. При работе с навыком открыть цитаты по ссылкам.</li>
+<li><b>Заключение.</b> Составить или отредактировать сообщение для коллег, добавить источники и перечитать перед отправкой.</li></ol>
+<p>Экономия равна разнице между итоговым временем ручной работы и работы с навыком. Процент рассчитан от времени ручной работы. Для сравнения с ИИ базой служит время без навыка. Округляем только при выводе.</p>
+<p>Повторные запросы и исправления включите в соответствующие этапы. Если ответ содержит ошибку, сначала исправьте её и только после этого остановите таймер. Для сравнения используйте одну модель и одинаковые требования к результату. В примере проверка обычного ответа ИИ занимает больше времени, поскольку сотрудник сам ищет подтверждения в документах. Если ИИ уже дал точные ссылки, уменьшите это время в таблице.</p>
+</details></section>
+<section id="start"><h2>Как запустить навык</h2>
+<p>Страница показывает готовые примеры. Для анализа новых файлов понадобится ИИ-агент с доступом к файлам и Python 3.10 или новее. Для просмотра готовых отчётов достаточно браузера с JavaScript.</p>
+<ol><li><a href="meeting-chronicle-3.3.0.zip" download>Скачайте навык с исходным кодом</a>. Распакуйте архив. Добавьте папку <code>meeting-chronicle</code> в рабочую область ИИ-агента или установите её как навык, если среда поддерживает SKILL.md.</li>
+<li>Дайте ИИ-агенту доступ к трём файлам из папки protocols — <a href="protocols/Протокол_2026-09-03.txt">3 сентября</a>, <a href="protocols/Протокол_2026-09-17.md">17 сентября</a> и <a href="protocols/Протокол_2026-10-01.docx">1 октября</a>. Не передавайте ему готовые результаты.</li>
+<li>Отправьте запрос из блока ниже. Откройте готовый отчёт и сравните формулировки решений.</li></ol>
+<p class="note">Прочитай meeting-chronicle/SKILL.md и запусти навык по приложенным протоколам. Какие регионы согласованы для пилота и как к этому пришли? Подготовь HTML-отчёт со ссылками на источники.</p>
+<p>Теперь приложите <a href="protocols/Протокол_2026-10-15.txt">протокол от 15 октября</a> и попросите «Обнови хронику. Что изменилось после новой встречи?» Проверьте, что согласованы те же два региона, а оценка готовности третьего выделена отдельно.</p>
+<small>Используйте разрешённую для ваших данных среду. В отчёт включён полный извлечённый текст документов, в том числе по другим вопросам. Проверьте состав материалов перед пересылкой.</small></section>
+<section id="quality"><h2>Что удалось проверить</h2>
+<div class="grid"><article><strong class="num">68 / 68</strong><h3>Автотесты</h3><p>Извлечение текста, ссылки, структура, состояния решений и сборка отчётов.</p><a href="verification/tests.txt">Открыть журнал →</a></article>
+<article><strong class="num">5 / 5</strong><h3>События по составу пилота</h3><p>В отчёте и эталоне совпали все пять событий — два предложения, первое решение, его изменение и расхождение. Для обоих решений совпали и списки участников встреч.</p><a href="verification/score.json">Посмотреть оценку →</a></article>
+<article><strong class="num">3 / 3</strong><h3>Проверка выявила три ошибки</h3><p>Навык остановил сборку отчёта, когда в тестах подменили краткий ответ, изменили итог при верной ссылке или убрали расхождение, отмеченное при повторной проверке.</p><a href="verification/study.html">Проверить пользу →</a></article></div>
+<p>Это результаты проверки подготовленных разборов на учебных материалах. Время работы сотрудников и точность навыка на новых документах ещё предстоит измерить.</p>
+
+
+<details><summary>Что проверяет навык и где возможны ошибки?</summary><p>Навык использует ИИ для анализа смысла записей. Скрипт на Python проверяет, существуют ли указанные фрагменты и совпадают ли имена и значения с данными разбора. Если ИИ дважды пропустит важную фразу, навык может не заметить расхождение. Перед отправкой ответа проверьте ключевые цитаты.</p><p>Для поиска цитаты в документе используйте дату и раздел протокола, имя говорящего или таймкод. Присутствие на встрече само по себе не подтверждает согласия с решением.</p></details>
+<details><summary>Как повторно собрать примеры без ИИ?</summary><p>Распакуйте ZIP навыка, откройте терминал в каталоге meeting-chronicle. Запустите <code>python3 -m unittest discover -s tests -v</code>. Для синтаксической проверки JavaScript нужен Node.js. Команда <code>python3 scripts/examples.py output</code> пересоберёт пять отчётов из сохранённых разборов и выгрузит результаты проверки.</p></details>
+</section><footer>Хроника решений　·　Версия 3.3.0　·　Учебные данные</footer></main>
+<script>const a=document.querySelector('#a'),b=document.querySelector('#b');function swap(on){a.setAttribute('aria-pressed',String(!on));b.setAttribute('aria-pressed',String(on));document.querySelector('#extra').hidden=!on;document.querySelector('#hint').textContent=on?'Состав сохранился. Включение третьего региона не согласовано.':'Добавьте четвёртую встречу и проверьте, изменится ли состав пилота.';const link=document.querySelector('#go');link.href=on?'demo/pilot4.html':'demo/pilot3.html';link.textContent=on?'Открыть обновлённый отчёт →':'Проверить по трём протоколам →'}a.onclick=()=>swap(false);b.onclick=()=>swap(true)</script><script>(()=>{
+const get=id=>document.getElementById(id);
+const cases={
+ pilot:{docs:'В четырёх протоколах о составе пилота',all:326,search:272,keys:'«регион», «Татарстан», «Нижегород», «Свердлов»',hits:21,context:29,rows:[[1,.5,.5],[0,.5,1],[0,.5,.5],[2,1,.5],[1,1.5,1],[2,1,.5]]},
+ payment:{docs:'В трёх стенограммах об оплате линии',all:7203,search:2307,keys:'«оплат», «аванс», «платеж», «платёж»',hits:37,context:86,rows:[[3,1,1],[0,1,3],[0,1,1],[7,2,1],[4,5,3],[5,2,1]]}
+};
+const stages=['Подготовить материалы','Дождаться ответа','Прочитать текст','Осмыслить и сопоставить','Проверить по источникам','Подготовить заключение'];
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
+const data=()=>cases[get('example').value];
+const full=()=>get('reading').value==='all';
+const word=n=>n%10===1&&n%100!==11?'слово':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'слова':'слов';
+function diff(base,result){
+ const x=base-result;
+ if(Math.abs(x)<.05)return 'время одинаковое';
+ return 'на '+fmt(Math.abs(x))+' мин '+(x>0?'быстрее':'дольше')+(base>0?' ('+fmt(100*Math.abs(x)/base)+' %)':'');
+}
+function update(){
+ const d=data(),reading=full()?'all':'search',speed=get('speed').valueAsNumber;
+ const valid=[...get('estimate').querySelectorAll('input')].every(x=>Number.isFinite(x.valueAsNumber)&&x.validity.valid);
+ const n=d[reading];
+ get('caseFacts').textContent=d.docs+' '+fmt(d.all)+' '+word(d.all)+'. '+(full()?'При полном чтении учитывается весь текст.':'После поиска с учётом соседних фрагментов нужно прочитать '+fmt(n)+' '+word(n)+'.');
+ get('methodText').textContent='Для поиска использованы части слов '+d.keys+' без учёта регистра. Найдено фрагментов — '+d.hits+'. К каждому добавлен один фрагмент до и один после в том же документе. После удаления повторов осталось '+d.context+'. Слова и числа считались по извлечённому тексту без отдельного учёта знаков препинания.'+(valid?' Время чтения вручную — '+fmt(n)+' ÷ '+fmt(speed)+' ≈ '+fmt(n/speed)+' мин.':'');
+ get('manualRead').textContent=valid?fmt(n/speed):'—';
+ const sums=[n/speed,0,0];
+ for(const field of get('timeRows').querySelectorAll('input'))sums[Number(field.dataset.col)]+=field.valueAsNumber;
+ sums.forEach((v,j)=>get('total'+j).textContent=valid?fmt(v):'—');
+ const staff=get('staff').valueAsNumber,weekly=get('weekly').valueAsNumber,weeks=get('weeks').valueAsNumber;
+ const delta=sums[0]-sums[2],hours=Math.abs(delta)*staff*weekly*weeks/60;
+ get('annual').textContent=valid?(delta>=0?'Возможная экономия':'Дополнительное время')+' за год — '+fmt(hours)+' ч, или '+fmt(hours/8)+' восьмичасовых рабочих дней. Для расчёта берём разницу в минутах до округления, умножаем на число сотрудников, заключений в неделю на человека и рабочих недель, затем делим на 60.':'Проверьте исходные данные.';
+ get('timeBenefit').dataset.loss=String(valid&&delta<0);
+ get('timeCaption').textContent=!valid?'Проверьте исходные данные':delta>=0?'Расчётная экономия на одном заключении':'Дополнительное время на одно заключение';
+ get('saving').textContent=valid?fmt(Math.abs(delta))+' мин':'—';
+ get('rate').textContent=!valid?'':Math.abs(delta)<.05?'Время одинаковое':sums[0]>0?'на '+fmt(100*Math.abs(delta)/sums[0])+' % '+(delta>0?'меньше':'больше')+' времени':'';
+ sums.forEach((v,i)=>{get('duration'+i).textContent=valid?fmt(v)+' мин':'—';get('bar'+i).style.width=(valid?100*v/Math.max(...sums,.001):0)+'%'});
+ get('comparison').textContent=valid?'По сравнению с обычным запросом к ИИ — '+diff(sums[1],sums[2])+'. В расчёт включены ожидание ответа и проверка цитат.':'Проверьте значения в таблице и скорость чтения.';
+ get('jumpValue').textContent=valid?(delta>=0?'Экономия ':'Дополнительно ')+fmt(Math.abs(delta))+' мин на заключение →':'Рассчитать время →';
+ get('jumpCase').textContent=(get('example').value==='payment'?'Оплата линии фасовки':'География пилота')+' · расчётная оценка';
+}
+function build(){
+ const body=get('timeRows');body.replaceChildren();
+ get('baseline').textContent=full()?'Чтение целиком':'Поиск вручную';
+ data().rows.forEach((values,i)=>{
+ const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=stages[i];tr.append(th);
+ values.forEach((v,j)=>{
+  const td=document.createElement('td');
+  if(j===0&&i===2)td.id='manualRead';
+  else if(j===0&&i===1)td.textContent='0';
+  else{
+   const field=document.createElement('input');field.type='number';field.min='0';field.step='any';field.value=full()&&j===0&&i===0?1:v;field.dataset.col=j;
+   field.setAttribute('aria-label',stages[i]+', '+['вручную','ИИ без навыка','с навыком'][j]+', минут');td.append(field);
+  }
+  tr.append(td);
+ });body.append(tr);
+ });update();
+}
+get('example').onchange=build;
+get('reading').onchange=()=>{get('baseline').textContent=full()?'Чтение целиком':'Поиск вручную';get('timeRows').querySelector('input').value=full()?1:data().rows[0][0];update()};
+get('estimate').addEventListener('input',e=>{if(e.target.tagName==='INPUT')update()});
+get('resetEstimate').onclick=()=>{get('speed').value=180;get('staff').value=100;get('weekly').value=2;get('weeks').value=46;build()};
+build();
+})();
+</script></html>

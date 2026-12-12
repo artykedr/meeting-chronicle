@@ -1,0 +1,19 @@
+{
+  "issue_found": true,
+  "issue_title": "География пилота",
+  "question_issues_found": "1/1",
+  "changes_expected": 5,
+  "changes_found": 5,
+  "changes_missed": [],
+  "kind_errors": [],
+  "extra_events": [],
+  "extra_decisions": [],
+  "participants_correct": "2/2",
+  "conflicts_found": "1/1",
+  "signals_found": "0/0",
+  "false_conflicts": [],
+  "proposals_kept_separate": "1/1",
+  "agreement_correct": true,
+  "proposal_leaked_into_agreement": false,
+  "passed": true
+}

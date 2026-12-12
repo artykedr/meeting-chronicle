@@ -1,0 +1,76 @@
+test_allow_explained_empty_report (test_chronicle.ChronicleTests.test_allow_explained_empty_report) ... ok
+test_current_result_requires_a_source (test_chronicle.ChronicleTests.test_current_result_requires_a_source) ... ok
+test_current_result_source_must_belong_to_the_issue_history (test_chronicle.ChronicleTests.test_current_result_source_must_belong_to_the_issue_history) ... ok
+test_current_results_use_multiple_meetings_without_badges (test_chronicle.ChronicleTests.test_current_results_use_multiple_meetings_without_badges) ... ok
+test_detect_changed_sources (test_chronicle.ChronicleTests.test_detect_changed_sources) ... ok
+test_docx_extracts_paragraphs_and_table (test_chronicle.ChronicleTests.test_docx_extracts_paragraphs_and_table) ... ok
+test_escape_embedded_payload (test_chronicle.ChronicleTests.test_escape_embedded_payload) ... ok
+test_legacy_report_shows_latest_substantiated_result (test_chronicle.ChronicleTests.test_legacy_report_shows_latest_substantiated_result) ... ok
+test_reject_cross_meeting_reference (test_chronicle.ChronicleTests.test_reject_cross_meeting_reference) ... ok
+test_reject_implicit_reopening (test_chronicle.ChronicleTests.test_reject_implicit_reopening) ... ok
+test_report_script_is_valid_javascript (test_chronicle.ChronicleTests.test_report_script_is_valid_javascript)
+Скрипт шаблона отчёта синтаксически корректен (нужен Node.js, иначе тест пропускается). ... ok
+test_require_proof_for_closed (test_chronicle.ChronicleTests.test_require_proof_for_closed) ... ok
+test_sort_and_render_are_deterministic (test_chronicle.ChronicleTests.test_sort_and_render_are_deterministic) ... ok
+test_reference_analysis_scores (test_office.OfficeMove.test_reference_analysis_scores) ... ok
+test_resolved_conflict_needs_no_dispute (test_office.OfficeMove.test_resolved_conflict_needs_no_dispute) ... ok
+test_transcript_has_no_named_participants (test_office.OfficeMove.test_transcript_has_no_named_participants) ... ok
+test_markdown_escapes_removed (test_packing.PackingLine.test_markdown_escapes_removed) ... ok
+test_participants_from_bulleted_list (test_packing.PackingLine.test_participants_from_bulleted_list) ... ok
+test_payment_conflict_found (test_packing.PackingLine.test_payment_conflict_found) ... ok
+test_question_links_report_questions (test_packing.PackingLine.test_question_links_report_questions) ... ok
+test_question_rules (test_packing.PackingLine.test_question_rules) ... ok
+test_report_warns_about_conflict (test_packing.PackingLine.test_report_warns_about_conflict) ... ok
+test_score_counts_missing_signals (test_packing.PackingLine.test_score_counts_missing_signals) ... ok
+test_signals_and_no_false_conflicts (test_packing.PackingLine.test_signals_and_no_false_conflicts) ... ok
+test_signals_only_for_disputed_and_from_history (test_packing.PackingLine.test_signals_only_for_disputed_and_from_history) ... ok
+test_trap_becomes_false_conflict (test_packing.PackingLine.test_trap_becomes_false_conflict) ... ok
+test_adding_protocol_keeps_existing_ids (test_pilot.PilotScenario.test_adding_protocol_keeps_existing_ids) ... ok
+test_agreement_needs_participants (test_pilot.PilotScenario.test_agreement_needs_participants) ... ok
+test_change_before_agreement_rejected (test_pilot.PilotScenario.test_change_before_agreement_rejected) ... ok
+test_conflict_needs_earlier_agreement (test_pilot.PilotScenario.test_conflict_needs_earlier_agreement) ... ok
+test_dates_sorted_and_participants_extracted (test_pilot.PilotScenario.test_dates_sorted_and_participants_extracted) ... ok
+test_docx_table_row_is_one_line (test_pilot.PilotScenario.test_docx_table_row_is_one_line) ... ok
+test_protocol_without_participants (test_pilot.PilotScenario.test_protocol_without_participants) ... ok
+test_reference_analyses_pass_check (test_pilot.PilotScenario.test_reference_analyses_pass_check) ... ok
+test_reject_invented_participant (test_pilot.PilotScenario.test_reject_invented_participant) ... ok
+test_reject_proposal_as_agreement (test_pilot.PilotScenario.test_reject_proposal_as_agreement) ... ok
+test_render_has_agreement_conflict_and_participants (test_pilot.PilotScenario.test_render_has_agreement_conflict_and_participants) ... ok
+test_resolved_conflict_does_not_require_dispute (test_pilot.PilotScenario.test_resolved_conflict_does_not_require_dispute)
+Если после расхождения решение подтвердили, спорный блок не обязателен. ... ok
+test_score_catches_missed_conflict (test_pilot.PilotScenario.test_score_catches_missed_conflict) ... ok
+test_score_matches_expected (test_pilot.PilotScenario.test_score_matches_expected) ... ok
+test_third_region_proposal_keeps_agreed_list (test_pilot.PilotScenario.test_third_region_proposal_keeps_agreed_list)
+Проверка: протокол с предложенным третьим регионом не меняет согласованный список. ... ok
+test_unresolved_conflict_must_be_shown (test_pilot.PilotScenario.test_unresolved_conflict_must_be_shown) ... ok
+test_ambiguous (test_review.Review.test_ambiguous) ... ok
+test_answer_swap (test_review.Review.test_answer_swap) ... ok
+test_approval_from_attendance (test_review.Review.test_approval_from_attendance) ... ok
+test_correct_proposal (test_review.Review.test_correct_proposal) ... ok
+test_missing_conflict (test_review.Review.test_missing_conflict) ... ok
+test_missing_review (test_review.Review.test_missing_review) ... ok
+test_office_and_payment (test_review.Review.test_office_and_payment) ... ok
+test_personal_approval (test_review.Review.test_personal_approval) ... ok
+test_proposal_cannot_change (test_review.Review.test_proposal_cannot_change) ... ok
+test_result_swap (test_review.Review.test_result_swap) ... ok
+test_service (test_review.Review.test_service) ... ok
+test_state_swap (test_review.Review.test_state_swap) ... ok
+test_wrong_anchor (test_review.Review.test_wrong_anchor) ... ok
+test_wrong_confirmation (test_review.Review.test_wrong_confirmation) ... ok
+test_bureaucratic_and_template_phrases_flagged (test_text_quality.TextQuality.test_bureaucratic_and_template_phrases_flagged) ... ok
+test_check_strict_fails_on_notes (test_text_quality.TextQuality.test_check_strict_fails_on_notes) ... ok
+test_long_sentence_and_self_answered_question_flagged (test_text_quality.TextQuality.test_long_sentence_and_self_answered_question_flagged) ... ok
+test_number_without_source_flagged (test_text_quality.TextQuality.test_number_without_source_flagged) ... ok
+test_reference_analyses_have_clean_texts (test_text_quality.TextQuality.test_reference_analyses_have_clean_texts) ... ok
+test_spoken_numbers_from_live_speech (test_text_quality.TextQuality.test_spoken_numbers_from_live_speech) ... ok
+test_anonymous_header_and_manifest_are_ignored (test_transcript.AnonymousTranscript.test_anonymous_header_and_manifest_are_ignored) ... ok
+test_anonymous_labels_are_not_people (test_transcript.AnonymousTranscript.test_anonymous_labels_are_not_people) ... ok
+test_decision_without_names_is_valid (test_transcript.AnonymousTranscript.test_decision_without_names_is_valid) ... ok
+test_label_cannot_be_used_as_participant (test_transcript.AnonymousTranscript.test_label_cannot_be_used_as_participant) ... ok
+test_bulleted_participants_list (test_transcript.NamedSpeakersWithTimestamps.test_bulleted_participants_list) ... ok
+test_timestamps_and_dashes_do_not_hide_names (test_transcript.NamedSpeakersWithTimestamps.test_timestamps_and_dashes_do_not_hide_names) ... ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 0.948s
+
+OK
